@@ -4,10 +4,10 @@
 [![Rust 1.93+](https://img.shields.io/badge/Rust-1.93%2B-orange.svg)](https://www.rust-lang.org/)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
 
-MaxPack is a lossless archive format and CLI that dispatches different kinds of
-data to reversible storage pipelines. The current codebase implements phase 1:
-a safe streaming baseline on which global deduplication and stronger codecs can
-be added.
+MaxPack is a lossless archive format with a native desktop GUI and CLI that
+dispatches different kinds of data to reversible storage pipelines. The
+current codebase implements phase 1: a safe streaming baseline on which global
+deduplication and stronger codecs can be added.
 
 > [!IMPORTANT]
 > MaxPack is experimental. The MXP format is versioned, but compatibility is not
@@ -21,6 +21,7 @@ preserved in [docs/SPECIFICATION.ru.md](docs/SPECIFICATION.ru.md).
 ## Phase-1 capabilities
 
 - `pack`, `unpack`, `list`, and `test` commands
+- native desktop GUI with file pickers, drag-and-drop, progress, and cancellation
 - streaming zstd compression with automatic `store` fallback when zstd expands
   a file
 - BLAKE3 and SHA-256 for every file and the committed archive
@@ -45,11 +46,20 @@ Rust 1.93 or newer is required.
 ```powershell
 cargo build --release
 
+# Desktop interface (Windows)
+target\release\maxpack-gui.exe
+
+# Command-line interface
 target\release\maxpack.exe pack <input...> -o archive.mxp --max --verify
 target\release\maxpack.exe unpack archive.mxp -d restored
 target\release\maxpack.exe list archive.mxp
 target\release\maxpack.exe test archive.mxp
 ```
+
+In the GUI, use **Pack** to add files or folders and choose the output `.mxp`
+file. Use **Unpack** to select an archive and destination. **Inspect** lists
+archive contents and runs a full integrity test. Files can be dropped directly
+onto the relevant tab.
 
 `--fast` uses zstd level 19. The phase-1 `--max` profile uses zstd level 22;
 phase 3 will replace the latter with the architecture's LZMA2 dispatcher.
@@ -60,7 +70,7 @@ phase 3; phase 1 reports that it uses one streaming worker.
 ## Roadmap
 
 - [x] Safe streaming MXP format, zstd/store, integrity and transactional writes
-- [x] CLI, property tests, parser mutation tests and Silesia baseline
+- [x] Native GUI, CLI, property tests, parser mutation tests and Silesia baseline
 - [ ] Global Gear CDC and cross-file BLAKE3 deduplication
 - [ ] Codec dispatcher, solid grouping, BCJ/delta filters and LZMA2 max mode
 - [ ] Exact reversible recompression for supported containers
