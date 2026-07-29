@@ -1,0 +1,6 @@
+/target/
+/fuzz/target/
+*.mxp
+*.mxp.tmp
+/.bench/
+/.claude/

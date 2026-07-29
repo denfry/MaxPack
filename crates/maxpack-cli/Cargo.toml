@@ -1,0 +1,17 @@
+[package]
+name = "maxpack"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+clap.workspace = true
+ctrlc.workspace = true
+indicatif.workspace = true
+maxpack-core = { path = "../maxpack-core" }
+maxpack-format = { path = "../maxpack-format" }
+
+[[bin]]
+name = "maxpack"
+path = "src/main.rs"
